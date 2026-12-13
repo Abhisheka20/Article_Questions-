@@ -2,7 +2,7 @@
 const CONFIG = {
   // Paste the Apps Script web app URL here.
   // Leave empty to test locally: answers download as a JSON file instead.
-  appsScriptUrl: "",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbz1BpjDOA8-D8axLApDRKo8QBWdqMa5MQJiVI6iO4PDd65_9-QA9KmKFpMTuDAPcAs_/exec",
 
   minutesPerQuestion: 3,
   pauseThresholdMs: 10000,   // a gap longer than this between keystrokes counts as a pause
