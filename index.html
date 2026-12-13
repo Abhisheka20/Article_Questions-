@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICT Written Assessment</title>
+  <link rel="icon" href="assets/itsociety-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/intro.css">
+</head>
+<body>
+  <header class="site-header">
+    <img class="org-logo" src="assets/icbt-logo.png" alt="ICBT International College of Business and Technology">
+    <div class="brand">
+      <div class="eyebrow">ICBT Kandy Campus</div>
+      <div class="name">IT Society — Written Assessment</div>
+    </div>
+    <img class="club-logo" src="assets/itsociety-logo.png" alt="IT Society, ICBT Kandy Campus">
+  </header>
+  <div class="site-rule"></div>
+
+  <main class="term">
+    <header class="term-head">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="title">assessment@ict-society ~</span>
+    </header>
+
+    <pre id="boot" class="boot" aria-live="polite"></pre>
+
+    <form id="entry" class="entry" hidden autocomplete="off">
+      <label for="name">&gt; name</label>
+      <input id="name" required>
+      <label for="sid">&gt; student_id</label>
+      <input id="sid" required>
+      <p class="rules">Timed written assessment. Each question has a fixed time and cannot be revisited. Tab switches, pasting and typing patterns are recorded for review.</p>
+      <button type="submit" class="btn">Begin session</button>
+      <p id="err" class="err"></p>
+    </form>
+
+    <p id="resume" class="resume" hidden><a href="test.html">&gt; resume unfinished test</a></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

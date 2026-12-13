@@ -1,0 +1,9 @@
+.status {
+  font-size: 1.15rem;
+  color: var(--fg);
+  margin: 0 0 18px;
+  white-space: pre-wrap;
+}
+.status.ok { color: var(--accent); }
+.summary { color: var(--dim); font-size: 14px; margin: 0 0 24px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }

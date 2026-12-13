@@ -1,0 +1,41 @@
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.clock { font-size: 1.6rem; color: var(--fg); font-variant-numeric: tabular-nums; }
+.clock.low, .bar.low { color: var(--warn); }
+
+.bar {
+  margin: 0 0 26px;
+  font: inherit;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.prompt {
+  font-size: 1.25rem;
+  line-height: 1.55;
+  color: #E8FFEE;
+  margin: 0 0 22px;
+}
+
+textarea {
+  min-height: 300px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.notice { color: var(--warn); font-size: 14px; min-height: 1.4em; margin: 12px 0 0; }

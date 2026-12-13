@@ -1,0 +1,23 @@
+.boot {
+  margin: 0 0 28px;
+  min-height: 9em;
+  color: var(--accent);
+  white-space: pre-wrap;
+  font: inherit;
+}
+
+.caret::after {
+  content: "_";
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.entry {
+  display: grid;
+  gap: 8px;
+  max-width: 480px;
+}
+.entry label { color: var(--dim); margin-top: 12px; }
+.rules { color: var(--dim); font-size: 14px; margin: 22px 0 16px; }
+.entry .btn { justify-self: start; margin-top: 10px; }
+.resume { margin-top: 18px; font-size: 14px; }

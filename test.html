@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question · ICT Written Assessment</title>
+  <link rel="icon" href="assets/itsociety-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/test.css">
+</head>
+<body>
+  <header class="site-header">
+    <img class="org-logo" src="assets/icbt-logo.png" alt="ICBT International College of Business and Technology">
+    <div class="brand">
+      <div class="eyebrow">ICBT Kandy Campus</div>
+      <div class="name">IT Society — Written Assessment</div>
+    </div>
+    <img class="club-logo" src="assets/itsociety-logo.png" alt="IT Society, ICBT Kandy Campus">
+  </header>
+  <div class="site-rule"></div>
+
+  <main class="term">
+    <header class="term-head">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="title">session ~ <span id="student"></span></span>
+    </header>
+
+    <div class="hud">
+      <span id="progress" class="muted"></span>
+      <span id="clock" class="clock">0:00</span>
+    </div>
+    <pre id="bar" class="bar"></pre>
+
+    <p id="prompt" class="prompt"></p>
+    <textarea id="answer" rows="12" placeholder="> type your answer" spellcheck="true"></textarea>
+
+    <div class="foot">
+      <span id="wc" class="muted">0 words</span>
+      <button id="next" class="btn">Save and continue</button>
+    </div>
+    <p id="notice" class="notice"></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/test.js"></script>
+</body>
+</html>
