@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · ICT Written Assessment</title>
+  <link rel="icon" href="assets/itsociety-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <img class="org-logo" src="assets/icbt-logo.png" alt="ICBT International College of Business and Technology">
+    <div class="brand">
+      <div class="eyebrow">ICBT Kandy Campus</div>
+      <div class="name">IT Society — Assessment Admin</div>
+    </div>
+    <img class="club-logo" src="assets/itsociety-logo.png" alt="IT Society, ICBT Kandy Campus">
+  </header>
+  <div class="site-rule"></div>
+
+  <!-- Lock screen -->
+  <main class="term" id="lock">
+    <header class="term-head">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="title">admin@ict-society ~ locked</span>
+    </header>
+    <div class="admin-intro">
+      <p>Enter the admin PIN to view and edit the question set. The PIN is set in the Apps Script project's Script Properties, not in this page's code.</p>
+      <label for="pin">&gt; pin</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+      <p id="lockErr" class="err"></p>
+      <p style="margin-top:14px"><button id="unlock" class="btn">Unlock</button></p>
+    </div>
+  </main>
+
+  <!-- Editor -->
+  <main class="term" id="editor" hidden>
+    <header class="term-head">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="title">admin@ict-society ~ questions</span>
+    </header>
+
+    <p class="admin-intro"><span class="muted">Only questions marked Active appear on the live test, in this order. Edits here only take effect after you click Save.</span></p>
+
+    <div id="rows"></div>
+
+    <button id="addRow" class="btn ghost">+ Add question</button>
+
+    <div class="admin-foot">
+      <button id="save" class="btn">Save changes</button>
+      <span id="status" class="muted"></span>
+    </div>
+    <p id="editErr" class="err"></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

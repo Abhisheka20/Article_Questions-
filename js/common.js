@@ -27,6 +27,22 @@ function blockBar(fraction, width = 24) {
   return "█".repeat(filled) + "░".repeat(width - filled);
 }
 
+// Loads the current question set from the backend (action=questions).
+// Falls back to CONFIG.questions if there's no URL set or the fetch fails,
+// so the site still works offline or before the backend is wired up.
+async function loadQuestions() {
+  const fallback = CONFIG.questions.map(text => ({ text, minutes: CONFIG.minutesPerQuestion }));
+  if (!CONFIG.appsScriptUrl) return fallback;
+  try {
+    const res = await fetch(`${CONFIG.appsScriptUrl}?action=questions`);
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) return data;
+    return fallback;
+  } catch (err) {
+    return fallback;
+  }
+}
+
 function downloadJson(obj, filename) {
   const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);

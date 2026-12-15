@@ -1,16 +1,20 @@
 (function () {
   const state = Store.get();
-  if (!state || !state.student) { location.replace("index.html"); return; }
-  if (state.idx >= CONFIG.questions.length) { location.replace("done.html"); return; }
+  if (!state || !state.student || !Array.isArray(state.questions)) { location.replace("index.html"); return; }
+  if (state.idx >= state.questions.length) { location.replace("done.html"); return; }
 
-  const N = CONFIG.questions.length;
-  const TOTAL = CONFIG.minutesPerQuestion * 60000;
+  const N = state.questions.length;
   const ans = $("answer");
+  let TOTAL = 0;          // set per question in startQuestionTiming()
   let timerId = null;
   let busy = false;
   let leaving = false;
 
   Tracker.init(state);
+
+  function currentMinutes() {
+    return state.questions[state.idx].minutes || CONFIG.minutesPerQuestion;
+  }
 
   // First load of a question starts its clock. A refresh keeps the same start time.
   if (!state.qStart) {
@@ -18,6 +22,7 @@
     state.track = Tracker.newTrack();
     Store.set(state);
   }
+  TOTAL = currentMinutes() * 60000;
 
   function notice(msg) { $("notice").textContent = msg; }
 
@@ -29,7 +34,7 @@
   function render() {
     $("student").textContent = state.student.name;
     $("progress").textContent = `Q ${state.idx + 1} of ${N}`;
-    $("prompt").textContent = CONFIG.questions[state.idx];
+    $("prompt").textContent = state.questions[state.idx].text;
     $("next").textContent = state.idx === N - 1 ? "Submit test" : "Save and continue";
     ans.value = state.draft || "";
     updateCount();
@@ -60,7 +65,7 @@
 
     state.results.push({
       question: state.idx + 1,
-      prompt: CONFIG.questions[state.idx],
+      prompt: state.questions[state.idx].text,
       answer: text,
       words: sum.words,
       timeMs: ms,
@@ -91,6 +96,7 @@
 
     state.qStart = Date.now();
     state.track = Tracker.newTrack();
+    TOTAL = currentMinutes() * 60000;
     Store.set(state);
     notice(fromTimeout ? "Time up. Answer saved, next question opened." : "Saved.");
     render();

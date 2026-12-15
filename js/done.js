@@ -7,7 +7,8 @@
     status.textContent = "No completed answers were found in this browser.";
     return;
   }
-  if (state.idx < CONFIG.questions.length) {
+  const total = Array.isArray(state.questions) ? state.questions.length : state.results.length;
+  if (state.idx < total) {
     status.textContent = "The test is not finished yet.";
     $("back").hidden = false;
     return;
@@ -16,6 +17,7 @@
   $("summary").textContent = `${state.results.length} answers · ${state.student.name} (${state.student.id})`;
 
   const payload = {
+    type: "submit",
     submittedAt: new Date().toISOString(),
     student: state.student,
     startedAt: state.startedAt,
